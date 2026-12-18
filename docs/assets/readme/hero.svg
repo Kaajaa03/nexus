@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-label="NEXUS — dein lokales KI-Cockpit über dem Obsidian-Vault">
+  <defs>
+    <pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#1A2740" stroke-width="1"/>
+    </pattern>
+    <pattern id="g4" width="128" height="128" patternUnits="userSpaceOnUse">
+      <path d="M128 0H0V128" fill="none" stroke="#25344D" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="halo" cx="50%" cy="45%" r="55%">
+      <stop offset="0" stop-color="#1B2C4A"/>
+      <stop offset="1" stop-color="#0B1320" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#0B1320" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0B1320" stop-opacity=".85"/>
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="14"/></filter>
+    <clipPath id="card"><rect width="1280" height="420" rx="18"/></clipPath>
+    <!-- Fluchtwege (Pfade für die Nachleucht-Impulse) -->
+    <path id="r1" d="M230 132 H330 V250 H470"/>
+    <path id="r2" d="M1050 132 H950 V250 H810"/>
+    <path id="r3" d="M230 318 H360 V250 H470"/>
+    <path id="r4" d="M1050 318 H920 V250 H810"/>
+  </defs>
+
+  <g clip-path="url(#card)">
+    <rect width="1280" height="420" fill="#0B1320"/>
+    <rect width="1280" height="420" fill="url(#g)"/>
+    <rect width="1280" height="420" fill="url(#g4)" opacity=".9"/>
+    <rect width="1280" height="420" fill="url(#halo)"/>
+
+    <!-- Räume links -->
+    <g fill="#0F1A2B" stroke="#3F5878" stroke-width="1.5">
+      <rect x="44" y="86" width="186" height="92" rx="3"/>
+      <rect x="44" y="272" width="186" height="92" rx="3"/>
+      <rect x="1050" y="86" width="186" height="92" rx="3"/>
+      <rect x="1050" y="272" width="186" height="92" rx="3"/>
+    </g>
+    <!-- Nachleuchten: Räume glimmen nacheinander auf und klingen ab -->
+    <g fill="#8FB8E8">
+      <rect x="44" y="86" width="186" height="92" rx="3" opacity="0"><animate attributeName="opacity" values="0;.22;0;0" keyTimes="0;.08;.45;1" dur="8s" begin="0s" repeatCount="indefinite"/></rect>
+      <rect x="1050" y="86" width="186" height="92" rx="3" opacity="0"><animate attributeName="opacity" values="0;.22;0;0" keyTimes="0;.08;.45;1" dur="8s" begin="2s" repeatCount="indefinite"/></rect>
+      <rect x="44" y="272" width="186" height="92" rx="3" opacity="0"><animate attributeName="opacity" values="0;.22;0;0" keyTimes="0;.08;.45;1" dur="8s" begin="4s" repeatCount="indefinite"/></rect>
+      <rect x="1050" y="272" width="186" height="92" rx="3" opacity="0"><animate attributeName="opacity" values="0;.22;0;0" keyTimes="0;.08;.45;1" dur="8s" begin="6s" repeatCount="indefinite"/></rect>
+    </g>
+    <g font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2.4" fill="#9AAAC0">
+      <text x="60" y="110">ARBEIT</text>
+      <text x="60" y="296">WISSEN</text>
+      <text x="1066" y="110">AUTOMATIONEN</text>
+      <text x="1066" y="296">COACH</text>
+    </g>
+    <g font-family="'Cascadia Mono',Consolas,'Courier New',monospace" font-size="11" fill="#5D7290">
+      <text x="60" y="134">offen · läuft · prüfen</text>
+      <text x="60" y="152">↻ wöchentlich · !hoch</text>
+      <text x="60" y="320">Fragen mit Quellen [n]</text>
+      <text x="60" y="338">Projekte · Graph</text>
+      <text x="1066" y="134">Zeitplan · Freigabe</text>
+      <text x="1066" y="152">Vorlagen · n8n</text>
+      <text x="1066" y="320">Tipps mit Belegen</text>
+      <text x="1066" y="338">≈ API-Gegenwert</text>
+    </g>
+    <!-- Raum-Inventar: kleine Notiz-Punkte -->
+    <g fill="#4B6286">
+      <rect x="192" y="160" width="6" height="6"/><rect x="204" y="160" width="6" height="6"/><rect x="216" y="160" width="6" height="6" fill="#8FB8E8"/>
+      <rect x="192" y="346" width="6" height="6"/><rect x="204" y="346" width="6" height="6" fill="#8FB8E8"/><rect x="216" y="346" width="6" height="6"/>
+      <rect x="1196" y="160" width="6" height="6"/><rect x="1208" y="160" width="6" height="6"/><rect x="1220" y="160" width="6" height="6"/>
+      <rect x="1196" y="346" width="6" height="6" fill="#8FB8E8"/><rect x="1208" y="346" width="6" height="6"/><rect x="1220" y="346" width="6" height="6"/>
+    </g>
+
+    <!-- Fluchtwege: gestrichelt, laufen zur Halle in der Mitte -->
+    <g fill="none" stroke="#3F5878" stroke-width="1.5" stroke-dasharray="6 6">
+      <use href="#r1"/><use href="#r2"/><use href="#r3"/><use href="#r4"/>
+      <animate attributeName="stroke-dashoffset" from="24" to="0" dur="1.4s" repeatCount="indefinite"/>
+    </g>
+    <!-- Impulse auf den Wegen -->
+    <g fill="#E8F4FF" filter="url(#glow)">
+      <circle r="3.5"><animateMotion dur="4s" repeatCount="indefinite" rotate="auto"><mpath href="#r1"/></animateMotion></circle>
+      <circle r="3.5"><animateMotion dur="4s" begin="1s" repeatCount="indefinite"><mpath href="#r2"/></animateMotion></circle>
+      <circle r="3.5"><animateMotion dur="4s" begin="2s" repeatCount="indefinite"><mpath href="#r3"/></animateMotion></circle>
+      <circle r="3.5"><animateMotion dur="4s" begin="3s" repeatCount="indefinite"><mpath href="#r4"/></animateMotion></circle>
+    </g>
+
+    <!-- Halle (Mitte) -->
+    <rect x="470" y="70" width="340" height="300" rx="4" fill="#0D1726" stroke="#8EA9C9" stroke-width="1.5"/>
+    <rect x="470" y="70" width="340" height="300" rx="4" fill="none" stroke="#8FB8E8" stroke-width="6" opacity=".18" filter="url(#glow)"/>
+    <g font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" text-anchor="middle">
+      <text x="640" y="104" font-size="12" font-weight="700" letter-spacing="3" fill="#8FB8E8">HALLE</text>
+      <text x="651" y="200" font-size="78" font-weight="800" letter-spacing="22" fill="#8FB8E8" opacity=".55" filter="url(#soft)">NEXUS</text>
+      <text x="651" y="200" font-size="78" font-weight="800" letter-spacing="22" fill="#E8F4FF">NEXUS</text>
+      <text x="640" y="236" font-size="14" font-weight="700" letter-spacing="5" fill="#9AAAC0">DEIN LOKALES KI-COCKPIT</text>
+    </g>
+    <!-- Befehlszeile mit tippendem Cursor -->
+    <g font-family="'Cascadia Mono',Consolas,'Courier New',monospace" font-size="13">
+      <rect x="500" y="282" width="280" height="34" rx="2" fill="#111C2E" stroke="#3F5878"/>
+      <text x="514" y="304" fill="#8FB8E8">›</text>
+      <text x="530" y="304" fill="#DDE6F2">/neu Backup prüfen !hoch</text>
+      <rect x="720" y="292" width="8" height="15" fill="#E8F4FF"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="1s" repeatCount="indefinite"/></rect>
+      <text x="640" y="342" text-anchor="middle" font-size="11" fill="#5D7290">Strg+K · / · @agent · #notiz · &gt;automation</text>
+    </g>
+
+    <!-- Rote Tür: Freigabe wartet -->
+    <g>
+      <rect x="626" y="362" width="28" height="8" fill="#F05A4F">
+        <animate attributeName="opacity" values="1;.35;1" dur="2s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="616" y="356" width="48" height="20" fill="#F05A4F" opacity=".25" filter="url(#glow)">
+        <animate attributeName="opacity" values=".35;0;.35" dur="2s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+
+    <!-- Kopf- und Fußzeile wie ein Plankopf -->
+    <g font-family="'Cascadia Mono',Consolas,'Courier New',monospace" font-size="11" fill="#5D7290" letter-spacing="1">
+      <text x="30" y="36">FLUCHT- UND RETTUNGSPLAN · BLATT 1/1 · 127.0.0.1</text>
+      <text x="1250" y="36" text-anchor="end">OBSIDIAN-VAULT · CLAUDE CODE · LOKAL</text>
+      <text x="30" y="404">■ NACHLEUCHTEN = ALTER DER LETZTEN BERÜHRUNG</text>
+      <text x="1250" y="404" text-anchor="end" fill="#F05A4F">■ ROTE TÜR = FREIGABE WARTET</text>
+    </g>
+    <rect width="1280" height="420" fill="none" stroke="#3F5878" stroke-width="2" rx="18"/>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🔒 Sicherheitslücke melden
+    url: https://github.com/Kaajaa03/nexus/security/advisories/new
+    about: Bitte vertraulich melden, nicht als öffentliches Issue.
+  - name: 📖 Doku und Schnellstart
+    url: https://github.com/Kaajaa03/nexus#-in-60-sekunden-startklar
+    about: Setup, Konfiguration und Tastenkürzel.

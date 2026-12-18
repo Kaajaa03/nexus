@@ -1,0 +1,155 @@
+/* Tab Arbeit: Karten mit Lauf, Schnellaktionen, Mannschaft rechts, Agent-Lauf im Detail. Präfix np-wk-. Look: Nachleuchtplan. */
+
+/* Karte + Schnellaktion */
+.np-wk-cw { display: grid; margin-bottom: 8px; }
+.np-wk-cw > .np-ab-card { margin-bottom: 0; }
+.np-wk-q { justify-self: end; margin-top: -1px; padding: 4px 10px; font: 700 12px/1.2 var(--mono); letter-spacing: .04em; color: var(--tx); background: var(--f2); border: 1px solid var(--l1); border-top: 0; cursor: pointer; }
+.np-wk-q:hover:not(:disabled) { border-color: var(--lit); background: var(--f1); }
+.np-wk-q.k-start { color: var(--lit); }
+.np-wk-q.sure { color: var(--red); border-color: var(--red); }
+.np-wk-q:disabled { opacity: .55; cursor: default; }
+.np-wk-cl { display: block; margin-top: 4px; font: 400 12px/1.35 var(--mono); color: var(--tx2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.np-wk-cl b { color: var(--tx); font-weight: 700; }
+.np-wk-cl[data-state="läuft"] { color: var(--lit); }
+.np-wk-cl[data-state="fehler"] { color: var(--red); }
+.np-wk-mark { font: 700 12px/1 var(--mono); padding: 2px 5px; border: 1px solid var(--l1); }
+.np-wk-mark.bad { color: var(--red); border-color: var(--red); }
+
+/* Kopfleiste: Parallel-Schalter */
+.np-wk-par { display: flex; align-items: center; gap: 4px; }
+.np-wk-par .lab { margin-right: 4px; }
+.np-wk-par button { min-width: 30px; padding: 4px 8px; font: 700 13px/1 var(--mono); color: var(--tx2); background: transparent; border: 1px solid var(--l1); cursor: pointer; }
+.np-wk-par button[aria-pressed="true"] { color: var(--bg, #0b1220); background: var(--lit); border-color: var(--lit); }
+.np-wk-bell { align-self: center; padding: 5px 9px; font: 700 12px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--tx2); background: transparent; border: 1px solid var(--l1); cursor: pointer; }
+.np-wk-bell[aria-pressed="true"] { color: var(--lit); border-color: var(--lit); }
+.np-wk-bell:disabled { opacity: .5; cursor: default; }
+.np-wk-dirty { color: var(--tx); font-style: normal; font-size: 13px; }
+
+/* Mannschaft (rechte Spalte ohne gewählte Karte) */
+.np-wk-crew { padding: 12px 14px; display: grid; gap: 10px; }
+.np-wk-ch { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.np-wk-ch h2, .np-wk-vm h3 { font: 800 17px/1.1 var(--disp); letter-spacing: .08em; }
+.np-wk-vm h3 { font-size: 14px; color: var(--tx2); margin-bottom: 2px; }
+.np-wk-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.np-wk-a { border: 1px solid var(--l0); border-left: 3px solid var(--l1); padding: 7px 9px; display: grid; gap: 4px; }
+.np-wk-a.on { border-left-color: var(--lit); background: var(--f2); }
+.np-wk-al1 { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.np-wk-al1 b { font: 700 14px/1.2 var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.np-wk-al1 .np-ab-dim { font-size: 12px; }
+.np-wk-st { margin-left: auto; font: 700 12px/1 var(--mono); color: var(--tx2); text-transform: uppercase; letter-spacing: .06em; }
+.np-wk-st.on { color: var(--lit); }
+.np-wk-st.bad { color: var(--red); }
+.np-wk-cur { display: grid; gap: 2px; text-align: left; padding: 5px 7px; background: var(--f1); border: 1px solid var(--l1); color: var(--tx); cursor: pointer; min-width: 0; }
+.np-wk-cur:hover { border-color: var(--lit); }
+.np-wk-tt { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.np-wk-ln { font: 400 12px/1.3 var(--mono); color: var(--tx2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.np-wk-desc { font-size: 12px; color: var(--tx2); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.np-wk-warn { font-size: 13px; color: var(--tx); border-left: 3px solid var(--red); padding-left: 8px; }
+.np-wk-stats { margin-top: 4px; }
+
+/* Agent-Lauf im Detail */
+.np-wk-box { margin: 10px 0 4px; padding: 10px 12px; border: 1px solid var(--l1); border-left: 3px solid var(--l1); display: grid; gap: 8px; }
+.np-wk-box[data-state="läuft"], .np-wk-box[data-state="wartet"] { border-left-color: var(--lit); }
+.np-wk-box[data-state="fertig"] { border-left-color: var(--sig); }
+.np-wk-box[data-state="fehler"] { border-left-color: var(--red); }
+.np-wk-box h3 { display: flex; align-items: baseline; gap: 10px; margin: 0; }
+.np-wk-pick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 8px; }
+.np-wk-pick label { display: grid; gap: 3px; min-width: 0; }
+.np-wk-pick select { width: 100%; min-width: 0; padding: 5px 6px; font: 400 13px var(--mono); color: var(--tx); background: var(--f2); border: 1px solid var(--l1); }
+.np-wk-now { font-size: 14px; }
+.np-wk-res { margin: 0; max-height: 260px; overflow: auto; white-space: pre-wrap; font: 400 13px/1.45 var(--sans); color: var(--tx); background: var(--f2); border: 1px solid var(--l0); padding: 8px 10px; }
+.np-wk-files { list-style: none; margin: 0; padding: 0; font: 400 12px/1.5 var(--mono); color: var(--tx2); max-height: 140px; overflow: auto; }
+.np-wk-log { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; max-height: 220px; overflow: auto; }
+.np-wk-log li { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 8px; font: 400 12px/1.4 var(--mono); color: var(--tx2); }
+.np-wk-log b { color: var(--tx); font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+.np-wk-log span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.np-wk-log em { font-style: normal; }
+
+/* Statistik (bisheriger Agents-Tab) unter dem Board */
+.np-wk-statsec { margin-top: 18px; border-top: 2px solid var(--l1); padding-top: 10px; }
+.np-wk-statsec > header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.np-wk-statsec > header h2 { font: 800 17px/1.1 var(--disp); letter-spacing: .08em; }
+
+/* Änderungen des Agents (Diff) im Detail „Prüfen“ */
+.np-wk-diff { border: 1px solid var(--l1); background: var(--bg); max-height: 520px; overflow: auto; margin-top: 6px; }
+.np-wk-diff section + section { border-top: 1px solid var(--l1); }
+.np-wk-diff h4 { position: sticky; top: 0; display: flex; gap: 10px; align-items: baseline; margin: 0; padding: 6px 10px; background: var(--f1); font: 700 12px var(--mono); color: var(--tx); border-bottom: 1px solid var(--l1); }
+.np-wk-diff h4 span { overflow-wrap: anywhere; }
+.np-wk-diff h4 em { margin-left: auto; font: 700 12px var(--sans); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--tx2); }
+.np-wk-diff pre { margin: 0; padding: 6px 0; font: 400 12px/1.5 var(--mono); color: var(--tx2); }
+.np-wk-diff pre span { display: block; padding: 0 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.np-wk-diff pre .a { color: var(--ok); background: color-mix(in srgb, var(--ok) 10%, transparent); }
+.np-wk-diff pre .d { color: var(--red); background: color-mix(in srgb, var(--red) 10%, transparent); }
+.np-wk-diff pre .h { color: var(--sig); }
+
+/* Chat-Panel (lokale Aufgabe): breite Spalte rechts, Board links schmal, Mannschaft ausgeblendet */
+.np-ab-grid.chat { grid-template-columns: minmax(220px, clamp(240px, 22vw, 320px)) minmax(0, 1fr); }
+.np-ab-grid.chat .np-ab-board, .np-ab-grid.chat .np-ab-board.n3, .np-ab-grid.chat .np-ab-board.n4 { grid-template-columns: minmax(0, 1fr); }
+.np-ab-grid.chat .np-ab-detail { max-height: calc(100vh - 110px); }
+@media (max-width: 1000px) { .np-ab-grid.chat { grid-template-columns: 1fr; } .np-ab-grid.chat .np-ab-detail { max-height: none; } }
+.np-wc { display: grid; gap: 8px; padding-top: 12px; }
+.np-wc-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: start; padding-bottom: 8px; border-bottom: 1px solid var(--l1); }
+.np-wc-head h2 { font: 700 18px/1.3 var(--sans); overflow-wrap: anywhere; margin: 2px 0; }
+.np-wc-meta { font: 400 13px/1.3 var(--mono); color: var(--tx2); margin: 0; }
+.np-wc-meta.on { color: var(--lit); }
+.np-wc-meta.bad { color: var(--red); }
+.np-wc .np-wk-box { margin: 0; }
+.np-wc-log { display: grid; gap: 8px; align-content: start; min-height: 260px; max-height: 52vh; overflow: auto; padding: 10px; background: var(--bg); border: 1px solid var(--l0); }
+.np-wc-user { justify-self: end; max-width: 80%; background: var(--f2); border: 1px solid var(--l1); border-right: 3px solid var(--lit); padding: 7px 10px; }
+.np-wc-user p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.45; }
+.np-wc-agent { justify-self: start; max-width: 88%; display: grid; gap: 6px; border-left: 3px solid var(--l1); padding: 2px 0 2px 10px; }
+.np-wc-agent p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--tx); overflow-wrap: anywhere; }
+.np-wc-sys { margin: 0; font: 400 12px/1.4 var(--mono); color: var(--tx2); text-align: center; }
+.np-wc-sys.bad { color: var(--red); }
+.np-wc-tool { font: 400 12px/1.4 var(--mono); color: var(--tx2); min-width: 0; }
+.np-wc-tool button, .np-wc-tl { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; width: 100%; text-align: left; padding: 2px 6px; background: transparent; border: 0; border-left: 2px solid var(--l1); color: inherit; font: inherit; }
+.np-wc-tool button { cursor: pointer; }
+.np-wc-tool button:hover { background: var(--f1); border-left-color: var(--lit); }
+.np-wc-tool b { color: var(--tx); font-weight: 700; }
+.np-wc-tool span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.np-wc-tool em { font-style: normal; }
+.np-wc-tool pre { margin: 2px 0 0 8px; padding: 6px 8px; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--f2); border: 1px solid var(--l0); font: 400 12px/1.45 var(--mono); color: var(--tx2); max-height: 160px; overflow: auto; }
+.np-wc-tool pre.bad { color: var(--red); }
+.np-wc-result { display: grid; gap: 4px; border: 1px solid var(--l1); border-left: 3px solid var(--sig); padding: 8px 10px; }
+.np-wc-result.bad { border-left-color: var(--red); }
+.np-wc-result .np-wk-res, .np-wc-res { margin: 0; max-height: 300px; overflow: auto; white-space: pre-wrap; font: 400 13px/1.45 var(--sans); color: var(--tx); background: var(--f2); border: 1px solid var(--l0); padding: 8px 10px; }
+.np-wc-comp { display: grid; gap: 6px; }
+.np-wc-comp textarea { width: 100%; resize: vertical; padding: 8px 10px; font: 400 14px/1.4 var(--sans); color: var(--tx); background: var(--f2); border: 1px solid var(--l1); box-sizing: border-box; }
+.np-wc-comp textarea:focus { outline: 1px solid var(--lit); }
+.np-wc-notes { border-top: 1px solid var(--l1); padding-top: 8px; padding-bottom: 14px; }
+.np-wc-notes > summary { cursor: pointer; font: 700 12px/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--tx2); }
+.np-wc-nb h3 { font: 700 12px/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--tx2); border-top: 1px solid var(--l1); padding-top: 10px; margin: 12px 0 6px; }
+
+/* Review (np-rv): Ergebnis-Kopf, Prüf-Checkliste, Nachbessern */
+.np-rv { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--l1); border-left: 3px solid var(--sig); min-width: 0; }
+.np-rv-head { display: grid; gap: 3px; min-width: 0; }
+.np-rv-sum { margin: 0; font: 400 14px/1.45 var(--sans); color: var(--tx); overflow-wrap: anywhere; }
+.np-rv-meta { margin: 0; font: 400 12px/1.4 var(--mono); color: var(--tx2); display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.np-rv-link { padding: 0; background: none; border: 0; border-bottom: 1px solid var(--lit); color: var(--lit); font: 700 12px/1.3 var(--mono); cursor: pointer; }
+.np-rv-chk { display: grid; gap: 4px; }
+.np-rv-chk ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.np-rv-chk label { display: inline-flex; gap: 6px; align-items: center; font: 400 13px/1.4 var(--sans); color: var(--tx); cursor: pointer; }
+.np-rv-prog { display: flex; align-items: center; gap: 8px; font: 700 12px/1 var(--mono); color: var(--tx2); }
+.np-rv-bar { flex: 0 1 120px; height: 5px; background: var(--f2); border: 1px solid var(--l1); }
+.np-rv-bar i { display: block; height: 100%; background: var(--lit); }
+.np-rv-hint { margin: 0; font: 400 12px/1.4 var(--sans); color: var(--tx2); }
+.np-rv-fix { display: grid; gap: 6px; min-width: 0; }
+.np-rv-quick { display: flex; flex-wrap: wrap; gap: 6px; }
+.np-rv-quick .btn { padding: 6px 10px; text-transform: none; letter-spacing: 0; }
+.np-rv-fix textarea { width: 100%; resize: vertical; padding: 6px 8px; font: 400 13px/1.4 var(--sans); color: var(--tx); background: var(--f2); border: 1px solid var(--l1); box-sizing: border-box; }
+.np-rv-fix textarea:focus { outline: 1px solid var(--lit); }
+
+/* Vorschläge (np-sg): einklappbar über dem Board, max. 5 sichtbar */
+.np-sg { margin: 8px 0; border: 1px solid var(--l1); min-width: 0; }
+.np-sg > summary { cursor: pointer; padding: 6px 10px; font: 700 12px/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--tx2); }
+.np-sg > summary b { color: var(--bg); background: var(--lit); font: 800 12px/1 var(--mono); padding: 2px 7px; margin-left: 6px; border-radius: 8px; }
+.np-sg ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--l0); }
+.np-sg li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 6px 10px; border-bottom: 1px solid var(--l0); }
+.np-sg-t { min-width: 0; display: grid; gap: 1px; }
+.np-sg-t b { font: 700 13px/1.35 var(--sans); color: var(--tx); overflow-wrap: anywhere; }
+.np-sg-m { font: 400 12px/1.35 var(--mono); color: var(--tx2); overflow-wrap: anywhere; }
+.np-sg-src { padding: 0; background: none; border: 0; border-bottom: 1px solid var(--lit); color: var(--lit); font: 700 12px/1.3 var(--mono); cursor: pointer; }
+.np-sg-acts { display: flex; gap: 6px; }
+.np-sg-acts .btn { padding: 5px 10px; }
+.np-sg-more { margin: 0; padding: 4px 10px 6px; }
+.np-sg-more button { padding: 0; background: none; border: 0; color: var(--lit); font: 700 12px/1.3 var(--sans); cursor: pointer; }

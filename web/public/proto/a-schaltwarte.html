@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXUS – Prototyp A: Schaltwarte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1C1B19;--panel:#262421;--fuge:#3A3733;--text:#E8E2D6;--text2:#8F887C;--signal:#FF5A1F;--ok:#9DBA6A;--err:#E23B2E;
+--lab:"Archivo","Arial Narrow",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--bg);color:var(--text);font:15px/1.5 var(--lab);overflow:hidden}
+.lab{font-family:var(--lab);font-stretch:125%;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:11px;color:var(--text2)}
+.app{height:100vh;display:grid;grid-template-rows:auto auto 1fr auto;gap:0}
+.bar{display:flex;align-items:center;gap:18px;padding:10px 22px;border-bottom:1px solid var(--fuge)}
+.bar b{font-stretch:125%;font-weight:800;letter-spacing:.14em;font-size:14px}
+.bar .sp{flex:1}
+kbd{font:500 11px var(--mono);border:1px solid var(--fuge);padding:2px 7px;color:var(--text2)}
+.tableau{display:grid;grid-template-columns:2fr 1.4fr 1fr 1fr;gap:1px;background:var(--fuge);border-bottom:1px solid var(--fuge)}
+.win{background:var(--panel);padding:14px 18px 16px;min-height:112px;position:relative;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;transition:background .15s}
+.win:hover{background:#2d2a26}
+.win .k{display:flex;justify-content:space-between}
+.win .n{font:500 30px/1 var(--mono);margin-top:8px}
+.win .t{font-size:13px;color:var(--text2);margin-top:6px}
+.win.on{background:var(--signal);color:#1C1B19}
+.win.on .lab,.win.on .t{color:#1C1B19}
+.win.on.blink{animation:blink 400ms steps(1) 2}
+.win.ack{box-shadow:inset 0 0 0 2px var(--signal)}
+.win.err .n{color:var(--err)}
+.win.ok .n{color:var(--ok)}
+@keyframes blink{50%{background:var(--panel);color:var(--text)}}
+.main{display:grid;grid-template-columns:1fr;grid-template-rows:auto auto 1fr;padding:26px 22px 0;gap:14px;min-height:0;max-width:1500px;width:100%;margin:0 auto}
+.prompt{display:flex;gap:14px;align-items:baseline;border-bottom:1px solid var(--fuge);padding-bottom:10px}
+.prompt span{font:500 34px var(--mono);color:var(--signal)}
+.prompt input{flex:1;background:none;border:0;outline:0;color:var(--text);font:500 34px var(--mono);caret-color:var(--signal)}
+.prompt input::placeholder{color:#59544c}
+.scale{height:22px;position:relative;background:repeating-linear-gradient(90deg,var(--fuge) 0 1px,transparent 1px 12px);border-top:1px solid var(--fuge)}
+.scale:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--text2) 0 1px,transparent 1px 60px);height:12px}
+.pointer{position:absolute;top:-1px;bottom:0;width:2px;background:var(--signal);left:0;display:none}
+.thinking .pointer{display:block;animation:sweep 1.4s ease-in-out infinite alternate}
+@keyframes sweep{to{left:calc(100% - 2px)}}
+.answer{overflow:auto;padding:6px 0 24px;display:grid;grid-template-columns:minmax(0,760px) 1fr;gap:40px;align-content:start}
+.answer h2{font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:22px;margin-bottom:10px}
+.answer p{color:#cfc9bd;max-width:68ch}
+.answer.empty{display:block;color:var(--text2)}
+.chips{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.chip{font:500 12px var(--mono);background:var(--panel);border:1px solid var(--fuge);border-left:3px solid var(--signal);padding:6px 10px;cursor:pointer}
+.chip:hover{background:#2d2a26}
+.foot{border-top:1px solid var(--fuge);padding:9px 22px;display:flex;gap:26px;font:500 12px var(--mono);color:var(--text2)}
+.foot i{font-style:normal;color:var(--text)}
+.cmd{position:fixed;inset:0;background:rgba(10,10,9,.72);display:none;align-items:flex-start;z-index:9}
+.cmd.open{display:flex}
+.cmd .strip{width:100%;background:var(--panel);border-bottom:2px solid var(--signal);padding:26px 22px 20px}
+.cmd input{width:100%;background:none;border:0;outline:0;color:var(--text);font:500 26px var(--mono);margin:10px 0 16px}
+.cmd ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--fuge);border:1px solid var(--fuge)}
+.cmd li{background:var(--bg);padding:12px 14px;font-size:14px;cursor:pointer}
+.cmd li:hover{background:var(--signal);color:#1C1B19}
+.cmd li small{display:block;color:var(--text2);font:11px var(--mono);margin-top:2px}
+.cmd li:hover small{color:#1C1B19}
+.tag{position:fixed;right:14px;bottom:44px;font:500 11px var(--mono);color:#59544c}
+@media (max-width:1500px){.prompt input,.prompt span{font-size:28px}.win .n{font-size:26px}}
+@media (prefers-reduced-motion:reduce){.win.on.blink,.thinking .pointer{animation:none}.thinking .pointer{display:block;left:50%}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="bar"><b>NEXUS</b><span class="lab">Profil · Heim</span><span class="sp"></span><span class="lab" id="clock">14:32</span><kbd>STRG + K</kbd></div>
+
+  <section class="tableau" aria-label="Aufmerksamkeit (max. 5)">
+    <div class="win on blink" tabindex="0"><div class="k"><span class="lab">Freigabe</span><span class="lab">Agent Coder</span></div><div><div class="n">1</div><div class="t">Schreibzugriff auf 3 Vault-Notizen wartet</div></div></div>
+    <div class="win ok" tabindex="0"><div class="k"><span class="lab">Ergebnis</span><span class="lab">Researcher</span></div><div><div class="n">2</div><div class="t">Berichte zur Prüfung bereit</div></div></div>
+    <div class="win ack" tabindex="0"><div class="k"><span class="lab">Fällig</span></div><div><div class="n">3</div><div class="t">Aufgaben bis heute</div></div></div>
+    <div class="win err" tabindex="0"><div class="k"><span class="lab">Fehler</span></div><div><div class="n">0</div><div class="t">keine Störung</div></div></div>
+  </section>
+
+  <main class="main" id="main">
+    <div class="prompt"><span>&gt;</span><input id="q" placeholder="Frage oder /befehl" autocomplete="off" autofocus></div>
+    <div class="scale" id="scale"><div class="pointer"></div></div>
+    <div class="answer empty" id="ans">
+      <p class="lab">Bereit. Frage stellen oder Strg+K für Arbeitsbereiche.</p>
+    </div>
+  </main>
+
+  <div class="foot"><span class="lab">Heute</span><span><i>3</i> Termine</span><span><i>2</i> Runs</span><span><i>0,41 €</i> Kosten</span><span style="margin-left:auto">PROTOTYP · Beispieldaten</span></div>
+</div>
+
+<div class="cmd" id="cmd"><div class="strip">
+  <span class="lab">Schaltbefehl</span>
+  <input placeholder="Notiz öffnen, Agent starten, Aufgabe anlegen …">
+  <ul>
+    <li>Wissen<small>Vault, Editor, Graph</small></li><li>Agents<small>Organisation, Läufe</small></li>
+    <li>Aufgaben<small>Liste, Nachweis</small></li><li>Coach<small>KI-Nutzung verbessern</small></li>
+  </ul>
+</div></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#cmd').classList.toggle('open');if($('#cmd').classList.contains('open'))$('#cmd input').focus()}
+  if(e.key==='Escape'){$('#cmd').classList.remove('open');$('#q').focus()}
+});
+$('#cmd').addEventListener('click',e=>{if(e.target.id==='cmd')e.currentTarget.classList.remove('open')});
+document.querySelectorAll('.win').forEach(w=>w.addEventListener('click',()=>{w.classList.remove('blink');w.classList.toggle('ack')}));
+$('#q').addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||!e.target.value.trim())return;
+  const q=e.target.value.trim();
+  $('#main').classList.add('thinking');
+  setTimeout(()=>{
+    $('#main').classList.remove('thinking');
+    const a=$('#ans');a.className='answer';
+    a.innerHTML=`<div><h2>${q.replace(/[<>&]/g,'')}</h2><p>Beispielantwort für den Prototyp. In der echten Version steht hier die Antwort aus dem Vault, jede Aussage mit Quelle. Ohne Quelle gibt es keine Antwort.</p></div><div class="chips"><span class="lab">Quellen</span><span class="chip">Projekte/NEXUS.md</span><span class="chip">Entscheidungen/paperclip-api.md</span><span class="chip">Meta/hot.md</span></div>`;
+  },reduce?0:1500);
+});
+setInterval(()=>{const d=new Date();$('#clock').textContent=d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})},10000);
+</script>
+</body>
+</html>

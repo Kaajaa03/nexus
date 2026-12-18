@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.vite/
+*.log
+
+# lokale Test-/Laufzeitdaten
+qa/vault-copy/
+qa/tmp-*/
+qa/shots/
+qa/shots-app/
+server/data/
+
+# maschinen-spezifische Konfiguration
+scripts/local.env.ps1
+
+# Agent-Arbeitsdaten
+.superpowers/
+nexus.config.json
+
+# Paperclip lokal (nativ)
+.paperclip/
+qa/shots-home/

@@ -1,0 +1,22 @@
+/* Skills in Arbeit: Chip, Katalog-Panel, Vorschau. Präfix np-sk-. */
+.np-sk-open { flex: none; margin: 0 8px; align-self: center; padding: 5px 9px; font: 700 12px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--tx2); background: transparent; border: 1px solid var(--l1); cursor: pointer; }
+.np-sk-open[aria-pressed="true"] { color: var(--lit); border-color: var(--lit); }
+.np-sk-chip { display: inline-block; max-width: 100%; padding: 2px 6px; font: 700 12px/1.2 var(--mono); color: var(--lit); border: 1px solid var(--l1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }
+.np-sk-prev { margin: 0; font: 400 13px/1.4 var(--mono); color: var(--tx); border-left: 3px solid var(--l1); padding: 4px 10px; background: var(--f1); overflow-wrap: anywhere; }
+.np-sk-prev[data-skill]:not([data-skill=""]) { border-left-color: var(--lit); }
+.np-sk-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.np-sk-row select { min-width: 0; max-width: 100%; font-size: 13px; }
+
+.np-sk-cat { position: fixed; top: 0; right: 0; bottom: 0; z-index: 40; width: min(460px, 100vw); box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; overflow-y: auto; background: var(--bg, #0b1220); border-left: 2px solid var(--lit); box-shadow: -8px 0 24px rgba(0, 0, 0, .45); }
+.np-sk-cat header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.np-sk-cat h2 { margin: 0; font: 700 14px/1.2 var(--sans); letter-spacing: .08em; color: var(--tx); }
+.np-sk-cat h2 span { font: 400 12px/1 var(--mono); color: var(--tx2); margin-left: 8px; }
+.np-sk-cat input[type="search"] { width: 100%; box-sizing: border-box; }
+.np-sk-hint { margin: 0; font: 400 12px/1.4 var(--sans); color: var(--tx2); }
+.np-sk-cat ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.np-sk-item { border: 1px solid var(--l1); background: var(--f1); padding: 8px 10px; min-width: 0; }
+.np-sk-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; }
+.np-sk-top b { font: 700 14px/1.2 var(--mono); color: var(--tx); overflow-wrap: anywhere; }
+.np-sk-use { font: 400 12px/1.2 var(--mono); color: var(--tx2); }
+.np-sk-item p { margin: 6px 0; font: 400 13px/1.4 var(--sans); color: var(--tx); overflow-wrap: anywhere; }
+.np-sk-acts { display: flex; flex-wrap: wrap; gap: 6px; }

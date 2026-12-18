@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="NEXUS — Persönliches KI-Cockpit">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#25344D" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="halo" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#172640" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#0B1320" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="320" rx="16" fill="#0B1320"/>
+  <rect width="1200" height="320" rx="16" fill="url(#grid)" opacity=".55"/>
+  <rect width="1200" height="320" rx="16" fill="url(#halo)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="15" fill="none" stroke="#3F5878" stroke-width="2"/>
+
+  <!-- Fluchtplan: Räume links und rechts, Titel frei in der Mitte -->
+  <g fill="none" stroke="#3F5878" stroke-width="1.5">
+    <rect x="70" y="70" width="150" height="96" rx="4"/>
+    <rect x="70" y="182" width="150" height="52" rx="4"/>
+    <rect x="238" y="182" width="112" height="52" rx="4"/>
+    <rect x="930" y="70" width="140" height="60" rx="4"/>
+    <rect x="930" y="146" width="140" height="70" rx="4"/>
+  </g>
+  <g fill="#9AAAC0" font-family="'Segoe UI',system-ui,sans-serif" font-size="12" letter-spacing="2">
+    <text x="86" y="92">WISSEN</text>
+    <text x="86" y="204">AUFGABEN</text>
+    <text x="252" y="204">COACH</text>
+    <text x="946" y="96">AGENTS</text>
+    <text x="946" y="168">LAUFZEIT</text>
+  </g>
+
+  <!-- Fluchtweg unten: gestrichelte Linie, animiert, läuft auf die rote Tür zu -->
+  <path d="M420 276 H884" fill="none" stroke="#8FB8E8" stroke-width="2" stroke-dasharray="7 6" opacity=".5">
+    <animate attributeName="stroke-dashoffset" from="26" to="0" dur="1.6s" repeatCount="indefinite"/>
+  </path>
+  <polygon points="884,270 898,276 884,282" fill="#8FB8E8"/>
+
+  <!-- Rote Tür (Freigabe) pulsiert -->
+  <g>
+    <rect x="912" y="258" width="26" height="36" rx="3" fill="#F05A4F">
+      <animate attributeName="opacity" values="1;.4;1" dur="2s" repeatCount="indefinite"/>
+    </rect>
+    <text x="948" y="280" fill="#F05A4F" font-family="'Segoe UI',system-ui,sans-serif" font-size="11" letter-spacing="1.5">FREIGABE</text>
+  </g>
+
+  <!-- Titel -->
+  <g font-family="'Segoe UI Semibold','Segoe UI',system-ui,sans-serif" text-anchor="middle">
+    <text x="600" y="148" font-size="74" letter-spacing="30" fill="#8FB8E8" opacity=".5" filter="url(#soft)">NEXUS</text>
+    <text x="600" y="148" font-size="74" letter-spacing="30" fill="#DDE6F2">NEXUS</text>
+    <text x="600" y="192" font-size="17" letter-spacing="6" fill="#9AAAC0">PERSÖNLICHES KI-COCKPIT</text>
+    <text x="600" y="222" font-size="13" letter-spacing="2" fill="#5D7290">LOKAL · OBSIDIAN-VAULT · AGENTS · ALLES MIT QUELLE</text>
+  </g>
+</svg>

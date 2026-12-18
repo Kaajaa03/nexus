@@ -1,0 +1,13 @@
+/* Projekte und Board-Tastatur im Tab Arbeit (Präfix np-pj-) */
+.np-pj-chip { display: inline-block; max-width: 100%; padding: 2px 6px; font: 700 12px/1.2 var(--mono); color: var(--tx2); border: 1px solid var(--l2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.np-pj-filter { display: inline-flex; align-items: center; gap: 6px; font: 700 12px/1 var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--tx2); min-width: 0; }
+.np-pj-filter select { max-width: 200px; min-width: 0; font-size: 12px; }
+.np-pj-prev { margin: 0; font-size: 12px; overflow-wrap: anywhere; }
+.np-pj-row select { max-width: 100%; min-width: 0; }
+.np-pj-dl { white-space: nowrap; }
+.np-pj-dl[aria-pressed="true"] { color: var(--lit); border-color: var(--lit); }
+.np-ab-card:focus-visible, .np-ab-detail:focus-visible { outline: 2px solid var(--lit); outline-offset: 1px; }
+.np-qa-info { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 1100px) { .np-qa-info { grid-template-columns: minmax(0, 1fr); } }
+.np-qa-info .np-pj-prev { font: 400 13px/1.4 var(--mono); color: var(--tx); border-left: 3px solid var(--l1); padding: 2px 10px; background: var(--f1); }
+.np-qa-info .np-pj-prev:not([data-project=""]) { border-left-color: var(--lit); }

@@ -1,0 +1,22 @@
+/* Seitenpanel Sitzung (Verlauf, Prefix np-sd). Mindestschrift 12 px, kein horizontaler Überlauf. */
+.np-sd { position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100vw); box-sizing: border-box; background: var(--f1); border-left: 2.5px solid var(--l2); z-index: 15; padding: 18px 22px; overflow-x: hidden; overflow-y: auto; outline: 0; color: var(--tx); }
+.np-sd header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1px solid var(--l1); padding-bottom: 10px; margin-bottom: 14px; }
+.np-sd h2 { margin: 0; font: 700 18px/1.2 var(--mono); letter-spacing: .02em; }
+.np-sd header button { font: 700 12px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--tx); background: transparent; border: 0; text-decoration: underline; cursor: pointer; flex: none; }
+.np-sd header button:hover, .np-sd header button:focus-visible { color: var(--lit); }
+.np-sd h3 { margin: 18px 0 6px; font: 700 12px/1.4 var(--sans); text-transform: uppercase; letter-spacing: .08em; color: var(--sig); }
+.np-sd-m { margin: 0; font: 400 13px/1.5 var(--sans); color: var(--tx2); }
+.np-sd-err { color: var(--red); }
+.np-sd-head { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; margin: 0; }
+.np-sd-head div { min-width: 0; }
+.np-sd-head dt { font: 700 12px/1.4 var(--sans); text-transform: uppercase; letter-spacing: .04em; color: var(--tx2); }
+.np-sd-head dd { margin: 0; font: 400 13px/1.5 var(--mono); overflow-wrap: anywhere; }
+.np-sd-prompts { list-style: none; margin: 0; padding: 0; }
+.np-sd-prompts li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--l1); font: 400 13px/1.5 var(--sans); }
+.np-sd-prompts time { font: 400 12px var(--mono); color: var(--tx2); }
+.np-sd-prompts span { overflow-wrap: anywhere; white-space: pre-wrap; }
+.np-sd table { width: 100%; border-collapse: collapse; table-layout: fixed; font: 400 13px/1.5 var(--mono); }
+.np-sd th { text-align: left; font: 700 12px/1.4 var(--sans); color: var(--tx2); padding: 4px 6px 4px 0; border-bottom: 1px solid var(--l1); }
+.np-sd td { padding: 4px 6px 4px 0; border-bottom: 1px solid var(--l1); overflow-wrap: anywhere; }
+.np-sd td:not(:first-child), .np-sd th:not(:first-child) { text-align: right; }
+.np-sd .np-sd-bad { color: var(--red); }

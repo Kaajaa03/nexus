@@ -1,0 +1,17 @@
+/* Halle, „Braucht dich“ leer: Block „Als Nächstes“ (Präfix np-nx-). Gleiche Sprache wie np-desk.css: flach, Mono-Marken, Farbe nur als Bedeutung. */
+.np-nx { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--l1); display: grid; gap: 6px; min-width: 0; }
+.np-nx-h { font: 800 13px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--tx2); }
+.np-nx-none { font: 400 13px/1.4 var(--sans); color: var(--tx2); overflow-wrap: anywhere; }
+.np-nx-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.np-nx-row { display: grid; gap: 3px; padding: 7px 8px; border-bottom: 1px solid var(--l0); cursor: pointer; outline-offset: -2px; min-width: 0; transition: background-color .15s; }
+.np-nx-row:hover { background: var(--f2); }
+.np-nx-t { font: 700 14px/1.3 var(--sans); color: var(--tx); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.np-nx-m { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; font: 400 12px/1 var(--mono); color: var(--tx2); }
+.np-nx-due { color: var(--tx); border: 1px solid var(--l2); padding: 3px 5px 2px; }
+.np-nx-due.td { border-color: var(--tx); }
+.np-nx-due.od { color: var(--red); border-color: var(--red); }
+.np-nx-p { padding: 3px 0 2px; text-transform: uppercase; letter-spacing: .04em; }
+.np-nx-p.p-hoch { color: var(--tx); font-weight: 700; }
+.np-nx-sug { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px; font: 400 13px/1.2 var(--sans); color: var(--tx2); text-align: left; background: transparent; }
+.np-nx-sug span { margin-left: auto; font: 700 12px/1 var(--mono); color: var(--tx); border-bottom: 1px solid var(--l2); padding-bottom: 2px; }
+.np-nx-sug:hover, .np-nx-sug:hover span { color: var(--lit); }

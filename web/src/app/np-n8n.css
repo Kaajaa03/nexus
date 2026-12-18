@@ -1,0 +1,24 @@
+/* Automationen · n8n-Ansicht (Präfix au-n8n-) */
+.au-switch { display: flex; border: 1px solid var(--l1); margin-bottom: 14px; }
+.au-switch button { flex: 1; padding: 8px 11px; font: 700 12px/1 var(--sans); letter-spacing: .04em; color: var(--tx2); background: transparent; border: 0; border-right: 1px solid var(--l1); cursor: pointer; }
+.au-switch button:last-child { border-right: 0; }
+.au-switch button[aria-pressed="true"] { background: var(--lit); color: var(--bg); }
+.au-n8n-main { grid-column: 2 / -1; min-width: 0; }
+.au-n8n { display: flex; flex-direction: column; gap: 16px; }
+.au-n8n-status { margin: 0; }
+.au-n8n-ok { color: var(--sig); }
+.au-n8n-bad { color: var(--red); }
+.au-n8n-run { color: var(--tx2); }
+.au-n8n-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; align-items: start; }
+.au-n8n-card { border: 1px solid var(--l0); background: var(--f1); padding: 12px 14px; }
+.au-n8n-card h2 { margin: 0 0 8px; }
+.au-n8n-steps { margin: 0; padding-left: 20px; font: 400 13px/1.6 var(--sans); }
+.au-n8n-list { list-style: none; margin: 0; padding: 0; }
+.au-n8n-list li { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; border-bottom: 1px solid var(--l0); }
+.au-n8n-list li b { font: 700 13px var(--sans); }
+.au-n8n-meta { font-size: 12px; color: var(--tx2); }
+.au-n8n-list a { font: 400 13px var(--sans); color: var(--sig); }
+.au-n8n-eps { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.au-n8n code { font: 400 12px var(--mono); }
+.au-n8n-code { margin: 8px 0; padding: 10px; background: var(--f2); border: 1px solid var(--l0); font: 400 12px/1.5 var(--mono); overflow-x: auto; white-space: pre; }
+.au-n8n-tok { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; }

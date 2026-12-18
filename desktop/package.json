@@ -1,0 +1,14 @@
+{
+  "name": "nexus-desktop",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Electron-Hülle um die NEXUS-Web-App (NEX-35): Tray, globaler Hotkey, Fenster. Keine eigene Logik — der Server bleibt die Quelle.",
+  "scripts": {
+    "start": "node main.mjs",
+    "test": "node --test \"*.test.mjs\""
+  },
+  "devDependencies": {
+    "electron": "^45.6.0"
+  }
+}

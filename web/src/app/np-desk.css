@@ -1,0 +1,150 @@
+/* Halle als Arbeitstisch (Spec docs/superpowers/specs/2026-12-04-halle-arbeitstisch-design.md).
+   Drei Zonen nebeneinander: Braucht dich · Läuft jetzt · Vault. Präfix np-dk (CSS ist global). Farbe trägt nur Bedeutung:
+   Rot = Freigabe/Fehler, Nachleuchten = Alter, Signal = aktiv. Keine Schatten, keine Verläufe, keine runden Karten. */
+
+.ha.np-desk { grid-template-rows: 30px minmax(0, 1fr) auto; --sfh: 300px; gap: 10px; }
+.np-dk { display: grid; grid-template-columns: minmax(290px, 28fr) minmax(330px, 34fr) minmax(380px, 38fr); gap: 10px; min-height: 0; }
+/* Breit nur, solange eine Freigabe wartet. Ohne Freigabe (nur Fehler/Aufgaben) schmal, ganz ohne Einträge noch schmaler;
+   „Läuft jetzt“ und der Plan bekommen den Platz. */
+.np-dk-noap .np-dk { grid-template-columns: minmax(240px, 20fr) minmax(330px, 36fr) minmax(420px, 44fr); }
+.np-dk-quiet .np-dk { grid-template-columns: minmax(190px, 14fr) minmax(330px, 38fr) minmax(420px, 48fr); }
+.np-dk-quiet .np-dk-calm { font-size: 22px; }
+.np-dk-quiet .np-dk-empty { padding: 18px 14px; }
+.np-dk-noap .np-dk-act, .np-dk-quiet .np-dk-act { flex-wrap: wrap; }
+.ha.np-desk.np-dk-big .np-dk { grid-template-columns: minmax(320px, 32fr) minmax(0, 68fr); } /* schlägt die compact/noap/quiet-Varianten */
+.np-dk-big .np-dk-needs { display: none; }
+
+/* Zone: Rahmen + Kopf, Inhalt scrollt einzeln */
+.np-dk-z { position: relative; display: flex; flex-direction: column; min-height: 0; min-width: 0; background: var(--f1); border: 1px solid var(--l1); }
+.np-dk-h { flex: none; display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 10px 0 14px; border-bottom: 1px solid var(--l1); }
+.np-dk-h h2 { flex: none; font: 800 20px/1 var(--disp); letter-spacing: .12em; color: var(--tx); }
+.np-dk-n { flex: none; min-width: 26px; padding: 3px 6px 2px; text-align: center; font: 700 13px/1 var(--mono); color: var(--tx); border: 1px solid var(--l2); }
+.np-dk-kz { flex: 1; min-width: 0; font: 400 12px/1 var(--mono); color: var(--tx2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.np-dk-hap { font: 700 12px/1 var(--mono); color: var(--red); letter-spacing: .04em; }
+.np-dk-vm { flex: none; font: 400 12px/1 var(--mono); color: var(--tx2); border: 1px dashed var(--l2); padding: 3px 6px 2px; }
+.np-dk-needs .np-dk-h .np-dk-hap { margin-right: auto; }
+.np-dk-needs.has-ap { border-color: var(--red); }
+.np-dk-needs.has-ap > .np-dk-h { border-bottom-color: var(--red); }
+.np-dk-needs.has-ap .np-dk-n { background: var(--red); border-color: var(--red); color: var(--bg); }
+.np-focus-arbeitet .np-dk-live .np-dk-n { background: var(--sig); border-color: var(--sig); color: var(--bg); }
+
+.np-dk-body { position: relative; flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--l1) transparent; }
+.np-dk-list { list-style: none; margin: 0; padding: 0; }
+.np-dk-f { flex: none; display: flex; align-items: center; gap: 10px; min-height: 32px; padding: 0 10px 0 14px; border-top: 1px solid var(--l0); }
+.np-dk-f:empty { display: none; }
+.np-dk-con { margin-left: auto; padding: 6px 0; font: 400 12px/1.35 var(--mono); color: var(--tx2); text-align: right; min-width: 0; }
+
+/* Knöpfe: eine Form für alle Zonen */
+.np-dk-b { flex: none; font: 700 12px/1 var(--mono); letter-spacing: .02em; color: var(--tx); border: 1px solid var(--l2); padding: 6px 10px 5px; white-space: nowrap; background: transparent; transition: background-color .15s, color .15s, border-color .15s; }
+.np-dk-b:hover, .np-dk-b[aria-pressed="true"] { background: var(--lit); color: var(--bg); border-color: var(--lit); }
+.np-dk-b.pri { background: var(--tx); color: var(--bg); border-color: var(--tx); }
+.np-dk-b.pri:hover { background: var(--lit); border-color: var(--lit); }
+.k-freigabe .np-dk-b.pri { background: var(--red); border-color: var(--red); color: var(--bg); }
+.k-freigabe .np-dk-b.pri:hover { background: transparent; color: var(--red); }
+.np-dk-more { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 14px; font: 400 13px/1.2 var(--sans); color: var(--tx2); text-align: left; background: transparent; }
+.np-dk-f .np-dk-more { width: auto; padding: 6px 0; }
+.np-dk-more span { margin-left: auto; font: 700 12px/1 var(--mono); color: var(--tx); border-bottom: 1px solid var(--l2); padding-bottom: 2px; }
+.np-dk-f .np-dk-more { color: var(--tx); text-decoration: underline; text-decoration-color: var(--l2); text-underline-offset: 3px; }
+.np-dk-more:hover, .np-dk-more:hover span { color: var(--lit); }
+
+/* Leerzustand: ruhig, aber mit nächstem Schritt */
+.np-dk-empty { padding: 22px 16px; display: grid; gap: 8px; }
+.np-dk-calm { font: 800 26px/1.05 var(--disp); letter-spacing: .06em; text-transform: uppercase; color: var(--tx); }
+.np-dk-brief { font: 400 14px/1.45 var(--sans); color: var(--tx2); max-width: 46ch; }
+
+/* ── Braucht dich ─────────────────────────────────────────────────────── */
+.np-dk-row { border-bottom: 1px solid var(--l0); }
+.np-dk-rh { display: grid; gap: 4px; padding: 10px 12px 11px 14px; cursor: pointer; outline-offset: -2px; transition: background-color .15s; }
+.np-dk-rh:hover { background: var(--f2); }
+.np-dk-l1 { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.np-dk-k { flex: none; font: 700 12px/1 var(--mono); letter-spacing: .06em; padding: 4px 6px 3px; border: 1px solid var(--l2); color: var(--tx); }
+.k-freigabe .np-dk-k { background: var(--red); border-color: var(--red); color: var(--bg); }
+.k-fehler .np-dk-k { border-color: var(--red); color: var(--red); }
+.np-dk-src { min-width: 0; font: 400 12px/1.2 var(--mono); color: var(--tx2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.np-dk-age { flex: none; margin-left: auto; font: 400 12px/1 var(--mono); color: var(--tx2); white-space: nowrap; }
+.np-dk-t { font: 700 15px/1.3 var(--sans); color: var(--tx); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.np-dk-m { font: 400 12px/1.3 var(--mono); color: var(--tx2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.np-dk-act { display: flex; gap: 8px; margin-top: 4px; }
+.np-dk-row.acked .np-dk-rh { opacity: .62; }
+.np-dk-row.open { background: var(--f2); }
+.np-dk-ap { border-top: 1px dashed var(--red); }
+.np-dk-ap .np-cb { overflow: visible; padding: 10px 14px 4px; }
+.np-dk-ap .np-ct { display: none; } /* steht schon im Zeilenkopf */
+.np-dk-ap .np-af { padding: 8px 14px 12px; }
+.np-dk-ap .np-af button { font: 700 13px/1 var(--sans); padding: 8px 14px; border: 2px solid var(--lit); }
+.np-dk-ap .np-af button:disabled { background: transparent; color: var(--tx3); border-color: var(--l1) !important; cursor: not-allowed; }
+.np-dk-notice { margin: 10px 14px; }
+.np-dk-stale { border-top: 1px solid var(--l1); }
+.np-dk-stale .np-stale { max-height: none; border-top: 1px dashed var(--l2); }
+
+/* ── Läuft jetzt ──────────────────────────────────────────────────────── */
+.np-dk-s { border-bottom: 1px solid var(--l0); }
+.np-dk-sh { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; column-gap: 8px; row-gap: 5px; padding: 10px 12px 10px 14px; cursor: pointer; outline-offset: -2px; transition: background-color .15s; }
+.np-dk-sh:hover { background: var(--f2); }
+.np-dk-sh > p { grid-column: 1 / -1; min-width: 0; }
+.np-dk-o { font: 700 12px/1 var(--mono); letter-spacing: .06em; color: var(--tx2); }
+.np-dk-o.vm { color: var(--sig); }
+.np-dk-nm { min-width: 0; font: 700 15px/1.2 var(--mono); color: var(--tx); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.np-dk-sh .np-dk-t { font-weight: 400; font-size: 14px; color: var(--tx2); -webkit-line-clamp: 1; }
+.np-dk-s.open .np-dk-sh .np-dk-t { color: var(--tx); -webkit-line-clamp: 2; }
+.np-dk-last { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px; align-items: center; }
+.np-dk-subn { font: 400 12px/1 var(--mono); color: var(--sig); }
+.np-dk-s.s-ruhig .np-dk-nm { color: var(--tx2); }
+.np-dk-s.open { background: var(--f2); }
+.np-dk-s.sel .np-dk-sh { box-shadow: none; outline: 1px solid var(--lit); outline-offset: -1px; }
+.np-dk-sb { display: grid; gap: 8px; padding: 0 12px 12px 14px; }
+.np-dk-ml { display: flex; align-items: center; gap: 10px; font: 400 13px/1 var(--mono); color: var(--tx2); }
+.np-dk-ml span + span { border-left: 1px solid var(--l1); padding-left: 10px; }
+.np-dk-ml .np-dk-b { margin-left: auto; }
+.np-dk-sb .np-tl { margin: 0; }
+.np-dk-sb .np-tl li { height: 30px; grid-template-columns: 56px minmax(0, 1fr) 70px; }
+.np-dk-pw { position: relative; height: 54px; margin-top: 14px; }
+.np-dk-pw svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.np-dk-pw span { position: absolute; top: -15px; font: 400 12px/1 var(--mono); color: var(--tx2); }
+.np-dk-pw span:first-of-type { left: 0; }
+.np-dk-pw span:last-of-type { right: 0; color: var(--tx); }
+.np-dk-subs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--l1); }
+.np-dk-subs li { border-bottom: 1px solid var(--l0); }
+.np-dk-subs button { display: grid; grid-template-columns: 78px auto minmax(0, 1fr) auto; align-items: center; gap: 8px; width: 100%; height: 30px; padding: 0 4px; text-align: left; background: transparent; }
+.np-dk-subs button:hover, .np-dk-subs button.sel { background: var(--f1); }
+.np-dk-subs button.sel { outline: 1px solid var(--lit); outline-offset: -1px; }
+.np-dk-sk { font: 700 12px/1 var(--mono); color: var(--tx2); }
+[data-sub="unterwegs"] .np-dk-sk { color: var(--sig); }
+.np-dk-subs b { font: 700 13px/1 var(--mono); color: var(--tx); }
+.np-dk-sd { min-width: 0; font: 400 12px/1.2 var(--sans); color: var(--tx2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.np-dk-sa { font: 400 12px/1 var(--mono); color: var(--tx2); }
+.np-dk-more-n { padding: 6px 4px; font: 400 12px/1 var(--mono); color: var(--tx2); }
+.np-dk-qt { border-bottom: 1px solid var(--l0); }
+.np-dk-stream { z-index: 4; }
+
+/* ── Vault ────────────────────────────────────────────────────────────── */
+.np-dk-vault .np-dk-h .np-dk-b { margin-left: auto; }
+.np-dk-vault .np-planbox { flex: 1 1 auto; min-height: 220px; position: relative; overflow: hidden; }
+.np-dk-rec { flex: none; border-top: 1px solid var(--l1); max-height: 32%; display: flex; flex-direction: column; min-height: 0; }
+.np-dk-rec h3 { flex: none; padding: 8px 14px 6px; font: 800 15px/1 var(--disp); letter-spacing: .12em; color: var(--tx2); }
+.np-dk-rec ul { list-style: none; margin: 0; padding: 0 0 4px; overflow: auto; min-height: 0; scrollbar-width: thin; scrollbar-color: var(--l1) transparent; }
+.np-dk-rec button { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; height: 30px; padding: 0 12px 0 22px; text-align: left; background: transparent; }
+.np-dk-rec button:hover, .np-dk-rec button:focus-visible { background: var(--f2); }
+.np-dk-rec button:focus-visible { outline: 2px solid var(--lit); outline-offset: -2px; }
+.np-dk-rec u { position: absolute; left: 12px; top: 9px; width: 4px; height: 12px; }
+.np-dk-rec b { font: 700 13px/1.2 var(--sans); color: var(--tx); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.np-dk-rec span { font: 400 12px/1 var(--mono); color: var(--tx2); white-space: nowrap; }
+
+/* Schmale Fenster (1366): gleiche Struktur, dichter */
+.np-compact .np-dk { gap: 6px; grid-template-columns: minmax(260px, 28fr) minmax(300px, 34fr) minmax(330px, 38fr); }
+.np-compact.np-dk-noap .np-dk { grid-template-columns: minmax(220px, 20fr) minmax(300px, 36fr) minmax(360px, 44fr); }
+.np-compact.np-dk-quiet .np-dk { grid-template-columns: minmax(180px, 14fr) minmax(300px, 38fr) minmax(380px, 48fr); }
+.np-compact.ha.np-desk { gap: 6px; }
+.np-compact .np-dk-h { height: 34px; }
+.np-compact .np-dk-h h2 { font-size: 18px; }
+.np-compact .np-dk-rh, .np-compact .np-dk-sh { padding-top: 8px; padding-bottom: 8px; }
+
+/* Vollbild (Zweitmonitor): größer lesbar */
+.ha.np-desk:fullscreen .np-dk-h { height: 48px; }
+.ha.np-desk:fullscreen .np-dk-h h2 { font-size: 26px; }
+.ha.np-desk:fullscreen .np-dk-t { font-size: 18px; }
+.ha.np-desk:fullscreen .np-dk-nm { font-size: 18px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .np-dk-b, .np-dk-rh, .np-dk-sh { transition: none; }
+}

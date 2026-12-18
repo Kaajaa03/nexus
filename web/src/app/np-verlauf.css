@@ -1,0 +1,50 @@
+/* Tab Verlauf: Zeitleiste des Audit-Logs (Nachleuchtplan, Prefix np-vl-). Mindestschrift 12 px. */
+.np-vl { width: 100%; max-width: 1280px; margin: 0 auto; padding: 18px 22px 22px; display: flex; flex-direction: column; min-height: 0; gap: 14px; }
+.np-vl-head h1 { margin: 0; font: 700 24px/1.2 var(--mono); color: var(--tx); letter-spacing: .02em; }
+.np-vl-sub { margin: 4px 0 12px; font: 400 13px/1.5 var(--sans); color: var(--tx2); }
+.np-vl-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.np-vl-seg { display: flex; border: 1px solid var(--l1); }
+.np-vl-seg button { padding: 7px 11px; font: 700 12px/1 var(--sans); letter-spacing: .04em; color: var(--tx2); background: transparent; border: 0; border-right: 1px solid var(--l1); cursor: pointer; }
+.np-vl-seg button:last-child { border-right: 0; }
+.np-vl-seg button[aria-pressed="true"] { background: var(--lit); color: var(--bg); }
+.np-vl-tools input { flex: 1; min-width: 200px; background: var(--bg); border: 1px solid var(--l1); color: var(--tx); font: 400 13px var(--mono); padding: 8px 10px; outline: 0; }
+.np-vl-tools input:focus { border-color: var(--lit); }
+.np-vl-list { flex: 1; min-height: 0; overflow: auto; border: 1px solid var(--l1); background: var(--f1); }
+.np-vl-none { margin: 0; padding: 18px; font: 400 13px/1.5 var(--sans); color: var(--tx2); }
+.np-vl-day h2 { position: sticky; top: 0; z-index: 1; display: flex; gap: 10px; align-items: baseline; margin: 0; padding: 8px 14px; background: var(--f1); border-bottom: 1px solid var(--l1); font: 700 12px/1.4 var(--sans); text-transform: uppercase; letter-spacing: .08em; color: var(--sig); }
+.np-vl-day h2 span { font: 400 12px var(--mono); color: var(--tx2); }
+.np-vl-day ol { list-style: none; margin: 0; padding: 0; }
+.np-vl-day li { display: grid; grid-template-columns: 52px 104px minmax(0, 1fr) auto auto; gap: 12px; align-items: baseline; padding: 8px 14px; border-bottom: 1px solid var(--l1); background: var(--bg); }
+.np-vl-day li:hover { background: var(--f1); }
+.np-vl-day time { font: 400 12px var(--mono); color: var(--tx2); }
+.np-vl-k { justify-self: start; font: 700 12px/1.7 var(--sans); letter-spacing: .04em; text-transform: uppercase; padding: 0 7px; border: 1px solid var(--l2); color: var(--tx2); }
+.np-vl-day li[data-kind="freigabe"] .np-vl-k { border-color: var(--sig); color: var(--sig); }
+.np-vl-day li[data-kind="aufgabe"] .np-vl-k { border-color: var(--lit); color: var(--lit); }
+.np-vl-w { display: flex; flex-direction: column; min-width: 0; }
+.np-vl-w b { font: 400 13px/1.5 var(--sans); color: var(--tx); overflow-wrap: anywhere; }
+.np-vl-w small { font: 400 12px/1.5 var(--sans); color: var(--tx2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.np-vl-ok, .np-vl-no { font: 700 12px/1.7 var(--sans); text-transform: uppercase; letter-spacing: .03em; padding: 0 7px; white-space: nowrap; }
+.np-vl-ok { background: var(--ok); color: var(--bg); }
+.np-vl-no { color: var(--red); border: 1px solid var(--red); }
+.np-vl-go { white-space: nowrap; padding: 5px 9px; font: 700 12px/1 var(--sans); color: var(--tx2); background: transparent; border: 1px solid var(--l1); cursor: pointer; }
+.np-vl-go:hover, .np-vl-go:focus-visible { color: var(--lit); border-color: var(--lit); }
+@media (max-width: 900px) { .np-vl-day li { grid-template-columns: 48px minmax(0, 1fr); } .np-vl-k, .np-vl-ok, .np-vl-no { grid-column: 2; } .np-vl-go { grid-column: 2; justify-self: start; } }
+
+/* Wissen: Unterleiste Notizen | Fragen ans Vault */
+.np-sub { display: flex; gap: 0; padding: 10px 22px 0; border-bottom: 1px solid var(--l1); }
+.np-sub button { padding: 8px 14px; font: 700 12px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--tx2); background: transparent; border: 0; border-bottom: 2px solid transparent; cursor: pointer; }
+.np-sub button[aria-current="page"] { color: var(--lit); border-bottom-color: var(--lit); }
+.np-off { margin: 0; padding: 10px 22px; background: var(--red); color: var(--bg); font: 700 13px/1.4 var(--sans); }
+.np-vl-day li[data-derived] .np-vl-w b { font-weight: 500; color: var(--tx2); }
+.np-vl-day li[data-kind="sitzung"] .np-vl-k { border-style: dashed; }
+.np-vl-day li[data-sub] { padding-left: 34px; }
+.np-vl-day li[data-bundle] .np-vl-w b { font-weight: 600; }
+
+/* Wochenrückblick: Kennzahlenleiste über der Liste */
+.np-vl-week { display: flex; flex-wrap: wrap; align-items: stretch; border: 1px solid var(--l1); background: var(--f1); }
+.np-vl-week h2 { margin: 0; padding: 8px 14px; align-self: center; font: 700 12px/1.4 var(--sans); text-transform: uppercase; letter-spacing: .08em; color: var(--sig); }
+.np-vl-week > div { display: flex; flex-direction: column; gap: 2px; padding: 8px 14px; border-left: 1px solid var(--l1); min-width: 0; flex: 1 1 120px; }
+.np-vl-week b { font: 700 18px/1.2 var(--mono); color: var(--tx); overflow-wrap: anywhere; }
+.np-vl-week span { font: 700 12px/1.3 var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--tx2); }
+.np-vl-week small { font: 400 12px/1.3 var(--mono); color: var(--tx2); }
+.np-vl-week .bad b { color: var(--red); }

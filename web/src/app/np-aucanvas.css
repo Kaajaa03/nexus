@@ -1,0 +1,5 @@
+/* Canvas der Automationen — NEX-77: Kanten-Labels dann/sonst */
+
+/* Der fitView-Zoom für weite Zweiglayouts bleibt unter 1 — Labels skalieren mit,
+   10 px → ~6 px, unlesbar. Größe entkoppeln: feste 10 px (E2E liest die Kanten-Beschriftung). */
+.au-canvas .react-flow__edge-text { font-size: 10px; }

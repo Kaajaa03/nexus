@@ -1,0 +1,53 @@
+name: 🐞 Fehler melden
+description: Etwas funktioniert nicht wie erwartet.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke fürs Melden! Bitte **keine Tokens, Pfade mit deinem Namen oder Vault-Inhalte** einfügen.
+        Sicherheitslücken bitte nicht hier, sondern über „Report a vulnerability“ melden.
+  - type: textarea
+    id: was
+    attributes:
+      label: Was ist passiert?
+      placeholder: Kurz beschreiben, was du gesehen hast.
+    validations:
+      required: true
+  - type: textarea
+    id: erwartet
+    attributes:
+      label: Was hast du erwartet?
+    validations:
+      required: true
+  - type: textarea
+    id: schritte
+    attributes:
+      label: Schritte zum Nachstellen
+      placeholder: |
+        1. Bereich „Arbeit“ öffnen
+        2. …
+    validations:
+      required: true
+  - type: dropdown
+    id: bereich
+    attributes:
+      label: Bereich
+      options: [Halle, Arbeit, Wissen, Automationen, Verlauf, Coach, Befehlszeile, Setup / Installation, Anderes]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version oder Commit
+      placeholder: z. B. v1.0.0
+  - type: input
+    id: umgebung
+    attributes:
+      label: Umgebung
+      placeholder: z. B. Windows 11, Node 24.11, Edge 131
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Ausgabe von `npm run doctor`
+      render: text

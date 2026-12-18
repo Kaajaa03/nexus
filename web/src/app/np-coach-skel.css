@@ -1,0 +1,10 @@
+/* Coach: Lade-Skelett im Raster der fertigen Ansicht (Prefix co-sk-). Mindestschrift 12 px. */
+.co-sk-status, .co-sk-stale { margin: 0 0 10px; font-size: 12px; }
+.co-sk-b, .co-sk-l { display: block; background: var(--l1); animation: co-sk-pulse 1.6s ease-in-out infinite; }
+.co-sk-b { width: 56px; height: 34px; margin-bottom: 6px; }
+.co-sk-l { height: 12px; margin: 8px 0; max-width: 100%; }
+.co-sk-w40 { width: 40%; } .co-sk-w60 { width: 60%; } .co-sk-w80 { width: 80%; }
+.co-sk-card { border: 1px solid var(--l1); background: var(--f1); padding: 12px 14px; margin-bottom: 12px; }
+.co-sk-tips, .co-sk-side { min-width: 0; }
+@keyframes co-sk-pulse { 0%, 100% { opacity: .35; } 50% { opacity: .8; } }
+@media (prefers-reduced-motion: reduce) { .co-sk-b, .co-sk-l { animation: none; opacity: .5; } }
